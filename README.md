@@ -12,7 +12,7 @@ ffmpeg -nostdin -v error -xerror -i generated.mp4 -map 0:v:0 -map 0:a:0 -f null 
 ffprobe -v error -count_frames -show_entries stream=codec_name,width,height,avg_frame_rate,nb_read_frames,start_time,duration -of json generated.mp4
 ```
 
-All 18 measured responses were rehashed individually. They have identical contents, so the bundle stores one complete copy as `generated.mp4`. Each row of `raw.jsonl` binds that file to its revision, case, repetition, SHA-256, byte count, track metadata and rank records. All responses passed full video and audio decoding. H.264 has 124 frames at 24 fps and lasts 5.166667 seconds. AAC lasts 5.175 seconds at 32 kHz. Both streams start at zero. The 8.3 ms duration difference is the same for both revisions. Equality is specific to these runs.
+All 24 measured responses were rehashed individually. They have identical contents, so the bundle stores one complete copy as `generated.mp4`. Each row of `raw.jsonl` binds that file to its revision, case, repetition, SHA-256, byte count, track metadata and rank records. All responses passed full video and audio decoding. H.264 has 124 frames at 24 fps and lasts 5.166667 seconds. AAC lasts 5.175 seconds at 32 kHz. Both streams start at zero. The 8.3 ms duration difference is the same for both revisions. Equality is specific to these runs.
 
 ## Checkouts and environment
 
@@ -39,7 +39,7 @@ USP=8 MODEL="$MODEL" bash "$EVIDENCE/reproduce.sh" wide
 USP=8 bash "$EVIDENCE/reproduce.sh" client
 ```
 
-Stop the server between cases. Run the following sequence separately for USP4 and USP8. Each service handles two repetitions, each with a separate 2-step warmup immediately before a 50-step measured request. Only compare requests with the same order and position within the service. The first and second repetitions share one process. The reverse sweep uses new processes. The sweeps also included separate diagnostics outside timed requests.
+Stop the server between cases. Run the following sequence separately for USP4 and USP8. Each service handles two repetitions, each with a separate 2-step warmup immediately before a 50-step measured request. Only compare requests with the same order and position within the service. The first and second repetitions share one process. The reverse sweep uses new processes. The sweeps also included separate diagnostics outside timed requests. The first attempt to start the reverse USP4 base warmup stopped before sending a request when another worker appeared on each device. The trial resumed after ownership checks showed only the expected workers. Each measured request passed the same worker check.
 
 | Case | Checkout | Chunks | USP4 effective path | USP8 effective path |
 |---|---|---|---|---|
@@ -47,13 +47,13 @@ Stop the server between cases. Run the following sequence separately for USP4 an
 | off | Candidate | 7 | 7 groups of 2 | Ordinary exchange |
 | wide | Candidate | 3 | [2,10,2] | [1,5,1] |
 
-Forward order was base, off, wide. Only USP8 includes the reverse order wide, off, base. The reverse USP4 sweep was incomplete when this evidence was frozen and is excluded. The separate USP4 `edge` server and `client edge` command run a 2-step [1,12,1] routing check. We excluded this check and all diagnostic runs from latency comparisons. On USP8 the count-only path falls back because each single-head slice is 1.152 MiB per peer and tensor. Explicit widths allow this size. All other correctness checks still apply.
+Forward order was base, off, wide. Reverse order was wide, off, base. The separate USP4 `edge` server and `client edge` command run a 2-step [1,12,1] routing check. We excluded this check and all diagnostic runs from latency comparisons. On USP8 the count-only path falls back because each single-head slice is 1.152 MiB per peer and tensor. Explicit widths allow this size. All other correctness checks still apply.
 
 `request.json` contains the form fields sent to `/v1/videos/sync`. The script reproduces the service options and request without instrumentation. We set `HCCL_ALGO='allgather:sole{level0=mesh}'` for all arms after a large AllGather timed out on the unmodified base. AllToAll used CCU_SCHED. Text encoder offload and local tiled VAE decoding were held fixed.
 
 ## Interpret the evidence
 
-- `requests.csv` records client seconds until the complete response, server OmniTiming fields and the largest rank allocation observed during the attention measurement interval. `stages.csv` reports medians and maxima for the measured requests per case (two for USP4 and four for USP8). One diffusion stage included encoding and postprocessing. The API received the encoded bytes. No separate encoding or postprocessing timer was available.
+- `requests.csv` records client seconds until the complete response, server OmniTiming fields and the largest rank allocation observed during the attention measurement interval. `stages.csv` reports medians and maxima for the four measured requests per case. One diffusion stage included encoding and postprocessing. The API received the encoded bytes. No separate encoding or postprocessing timer was available.
 - `raw.jsonl` preserves curl timing, byte count, OmniTiming values, per-rank path counts and per-rank peak allocated bytes. Read-only observers counted the native runner and ordinary pre-attention calls. They reset peak stats at the first DiT attention and recorded the peak at the end of the last one. Rank span is host elapsed time across that interval, including the work between attention calls. Device execution can extend beyond this host interval. This interval excludes VAE decoding. Timed requests used no profiler.
 - `diagnostic-routes.jsonl` records two-step and four-step checks. The first use of overlap also executes a reference call to check exact equality on all ranks. Each measured request then executes 50 layers × 50 steps per rank. No extra reference calls enter measured counts.
 - `windows.csv` contains the middle 14 layers (blocks 19–32) from a 16-layer CANN trace in step two of a separate four-step run. `rank.csv` gives means over those layers and over all rank/layer observations. All times are milliseconds on each worker's own device clock. Compare within the same world size. These observations are correlated.

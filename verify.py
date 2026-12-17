@@ -24,7 +24,7 @@ def check():
     output = digest(root / "generated.mp4")
     raw = read_lines("raw.jsonl")
     rows = read_table("requests.csv")
-    assert len(raw) == len(rows) == 18
+    assert len(raw) == len(rows) == 24
     assert json.loads((root / "request.json").read_text())["num_inference_steps"] == 50
     for sample, row in zip(raw, rows):
         world = int(row["usp"])
@@ -48,7 +48,7 @@ def check():
         assert abs(float(video["duration"]) - float(audio["duration"])) < .01
         assert math.isclose(max(r["peak"] for r in sample["ranks"]) / 2**30, float(row["peak_allocated_gib"]), abs_tol=.000051)
     warmups = read_lines("diagnostic-routes.jsonl")
-    assert sum(r["steps"] == 2 for r in warmups) == 19
+    assert sum(r["steps"] == 2 for r in warmups) == 25
     assert sum(r["steps"] == 4 for r in warmups) == 4
     edge, = [r for r in warmups if r["case"] == "edge"]
     assert edge["executed_widths"] == [1, 12, 1]
@@ -62,7 +62,7 @@ def check():
         times = {}
         for arm in ("base", "off", "wide"):
             sample = [r for r in rows if r["usp"] == world and r["case"] == arm]
-            assert [(r["order"],r["sample"]) for r in sample] == [(o,k) for o in (("forward","reverse") if world == "8" else ("forward",)) for k in ("a-hot","b-hot")]
+            assert [(r["order"],r["sample"]) for r in sample] == [(o,k) for o in ("forward","reverse") for k in ("a-hot","b-hot")]
             t = [float(r["e2e_s"]) for r in sample]
             times[arm] = t
             print(world, arm, "mean, median, maximum (s)", statistics.mean(t), statistics.median(t), max(t))
