@@ -67,8 +67,8 @@ Run from a clone of vllm-project/vllm-omni that contains the pinned base and PR 
 set -euo pipefail
 base=a25233251b48ae41a9f417cfe911042d63460711
 shm=ea61b6fd4db741151d0d43b7e531bc8bff33f8e4
-residency=dc90e32f3ea88045540b3250448cdf588d49784f
-review_base=8448b06b83fd0c0620eb6a738a91bc5b323e8b72
+residency=cc52b26c0ad9e789b53deb2fab85c85b74e8bf6b
+review_base=66df569897c161d8ac8d23fdcdbef1edf3a60605
 cache=ff6fd00a37a8f5ac2750a489c06f06c0d711a5aa
 arm=D
 tree=$(mktemp -d)
