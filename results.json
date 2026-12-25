@@ -1,0 +1,1087 @@
+{
+  "omni": "33cb41a328be6c3f5a8d49b2ed9578abb7a0ed64",
+  "base": "8448b06b83fd0c0620eb6a738a91bc5b323e8b72",
+  "sd_command": "c7b5d757412566ddda3bc5def2eecfc30bf00662",
+  "container": "quay.io/ascend/vllm-omni:nightly-20261221-9946268-a3",
+  "image_id": "sha256:506532f07090a941ec3f7e08ba9c1ed298ccb2d109add20d3f66a0a972e03c87",
+  "groups": {
+    "fl2va-off": {
+      "overrides": {
+        "0": {
+          "gpu_memory_utilization": 0.375,
+          "task_type": "fl2va"
+        },
+        "1": {
+          "task_type": "fl2va"
+        },
+        "2": {
+          "task_type": "fl2va"
+        }
+      },
+      "kv_cache_gib": 1.72,
+      "requests": [
+        {
+          "name": "warmup",
+          "request": {
+            "prompt": "A documentary shot of waves breaking against a rocky coastline at dawn, with the sound of crashing surf and distant seabirds.",
+            "aspect_ratio": "16:9",
+            "fps": 24,
+            "num_inference_steps": 2,
+            "seed": 1101,
+            "flow_shift": 12.0,
+            "audio_flow_shift": 3.0,
+            "extra_params": "{\"task\":\"fl2va\",\"duration\":5.0}",
+            "short_edge": 768
+          },
+          "steps": 2,
+          "http": 200,
+          "elapsed_s": 69.009576,
+          "media": {
+            "width": 1344,
+            "height": 768,
+            "fps": "24/1",
+            "frames": 124,
+            "audio_channels": 2,
+            "sample_rate": "32000",
+            "seconds": 5.175,
+            "video_seconds": "5.166667",
+            "audio_seconds": "5.175000",
+            "av_delta_ms": -8.33
+          },
+          "decoded_both": true,
+          "sha256": "55f83e1dad33a1ebdbc59abbeb4d1374ffc0f3e16e49c7cfe33d572f1ac5af56",
+          "completed_steps_in_log": true,
+          "input_sha256": "f9e07379ec57c477c5ebc0c53fac7bb0ffd9d6a4fc5c622f274a041d4bf2ae2e",
+          "events": [
+            {
+              "event": "handoff",
+              "edge": "0->1",
+              "offset_s": 13.878772,
+              "wall_ms": 0.111
+            },
+            {
+              "event": "runner_peak",
+              "offset_s": 27.412151,
+              "reserved_GiB": 4.45,
+              "allocated_GiB": 4.03
+            },
+            {
+              "event": "handoff",
+              "edge": "1->2",
+              "offset_s": 27.443336,
+              "wall_ms": 0.073
+            },
+            {
+              "event": "runner_peak",
+              "offset_s": 68.823828,
+              "reserved_GiB": 11.69,
+              "allocated_GiB": 11.26
+            }
+          ],
+          "release_workers": 0,
+          "stage_ms": {
+            "queue_wait_ms": 4.7910502180457115,
+            "preprocess_ms": 19.744730088859797,
+            "ar2diffusion_ms": 0.07260008715093136,
+            "stage_0_gen_ms": 13767.35431002453,
+            "stage_1_gen_ms": 13557.498560054228,
+            "stage_2_gen_ms": 41401.89213003032
+          },
+          "samples": "fl2va-off-warmup.csv",
+          "median_period_s": 2.6855,
+          "sampled_device_peak_MiB_8_15": {
+            "0": 14513,
+            "1": 18664,
+            "2": 22046
+          }
+        },
+        {
+          "name": "full1",
+          "request": {
+            "prompt": "A documentary shot of waves breaking against a rocky coastline at dawn, with the sound of crashing surf and distant seabirds.",
+            "aspect_ratio": "16:9",
+            "fps": 24,
+            "num_inference_steps": 50,
+            "seed": 1101,
+            "flow_shift": 12.0,
+            "audio_flow_shift": 3.0,
+            "extra_params": "{\"task\":\"fl2va\",\"duration\":5.0}",
+            "short_edge": 768
+          },
+          "steps": 50,
+          "http": 200,
+          "elapsed_s": 104.469953,
+          "media": {
+            "width": 1344,
+            "height": 768,
+            "fps": "24/1",
+            "frames": 124,
+            "audio_channels": 2,
+            "sample_rate": "32000",
+            "seconds": 5.175,
+            "video_seconds": "5.166667",
+            "audio_seconds": "5.175000",
+            "av_delta_ms": -8.33
+          },
+          "decoded_both": true,
+          "sha256": "e2969c6a8fb3833422bf4d91e99671b8b21e0baa7d3f7b5196cbfa4328769c5a",
+          "completed_steps_in_log": true,
+          "input_sha256": "f9e07379ec57c477c5ebc0c53fac7bb0ffd9d6a4fc5c622f274a041d4bf2ae2e",
+          "events": [
+            {
+              "event": "handoff",
+              "edge": "0->1",
+              "offset_s": 0.561605,
+              "wall_ms": 0.073
+            },
+            {
+              "event": "runner_peak",
+              "offset_s": 98.819093,
+              "reserved_GiB": 4.66,
+              "allocated_GiB": 4.17
+            },
+            {
+              "event": "handoff",
+              "edge": "1->2",
+              "offset_s": 98.852003,
+              "wall_ms": 0.076
+            },
+            {
+              "event": "runner_peak",
+              "offset_s": 104.411067,
+              "reserved_GiB": 11.69,
+              "allocated_GiB": 11.26
+            }
+          ],
+          "release_workers": 0,
+          "stage_ms": {
+            "queue_wait_ms": 1.618450041860342,
+            "preprocess_ms": 21.351190051063895,
+            "ar2diffusion_ms": 0.07620011456310749,
+            "stage_0_gen_ms": 386.0884099267423,
+            "stage_1_gen_ms": 98280.97770991735,
+            "stage_2_gen_ms": 5576.2094599194825
+          },
+          "samples": "fl2va-off-full1.csv",
+          "median_period_s": 2.6924,
+          "sampled_device_peak_MiB_8_15": {
+            "0": null,
+            "1": 19594,
+            "2": 22260
+          },
+          "mp4": "fl2va-off.mp4",
+          "aac_track": "fl2va-off.m4a",
+          "aac_track_sha256": "7bd36aed4e77d241ee2fa86e5d988d0ad668a97f8a7e3eb042f6b3341ae90626",
+          "yuv420p_sha256": "4dff5cc29e9ae240514c8c7465e3f64f6ebdd2ab52487de295ae0e28c1c1c219",
+          "pcm_s16le_sha256": "034c32f15844417f53e21b6a0125bd93686f882d74d119eb55168dc771a7b3df"
+        }
+      ]
+    },
+    "fl2va-on": {
+      "overrides": {
+        "0": {
+          "gpu_memory_utilization": 0.375,
+          "task_type": "fl2va"
+        },
+        "1": {
+          "additional_config": {
+            "empty_cache_before_stage_end": true
+          },
+          "task_type": "fl2va"
+        },
+        "2": {
+          "task_type": "fl2va"
+        }
+      },
+      "kv_cache_gib": 1.72,
+      "requests": [
+        {
+          "name": "warmup",
+          "request": {
+            "prompt": "A documentary shot of waves breaking against a rocky coastline at dawn, with the sound of crashing surf and distant seabirds.",
+            "aspect_ratio": "16:9",
+            "fps": 24,
+            "num_inference_steps": 2,
+            "seed": 1101,
+            "flow_shift": 12.0,
+            "audio_flow_shift": 3.0,
+            "extra_params": "{\"task\":\"fl2va\",\"duration\":5.0}",
+            "short_edge": 768
+          },
+          "steps": 2,
+          "http": 200,
+          "elapsed_s": 69.500231,
+          "media": {
+            "width": 1344,
+            "height": 768,
+            "fps": "24/1",
+            "frames": 124,
+            "audio_channels": 2,
+            "sample_rate": "32000",
+            "seconds": 5.175,
+            "video_seconds": "5.166667",
+            "audio_seconds": "5.175000",
+            "av_delta_ms": -8.33
+          },
+          "decoded_both": true,
+          "sha256": "55f83e1dad33a1ebdbc59abbeb4d1374ffc0f3e16e49c7cfe33d572f1ac5af56",
+          "completed_steps_in_log": true,
+          "input_sha256": "f9e07379ec57c477c5ebc0c53fac7bb0ffd9d6a4fc5c622f274a041d4bf2ae2e",
+          "events": [
+            {
+              "event": "handoff",
+              "edge": "0->1",
+              "offset_s": 13.841519,
+              "wall_ms": 0.112
+            },
+            {
+              "event": "runner_peak",
+              "offset_s": 27.440832,
+              "reserved_GiB": 4.45,
+              "allocated_GiB": 4.03
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 27.49609,
+              "duration_ms": 55.673
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 27.498931,
+              "duration_ms": 58.055
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 27.499907,
+              "duration_ms": 59.929
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 27.500124,
+              "duration_ms": 59.943
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 27.500234,
+              "duration_ms": 59.731
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 27.500566,
+              "duration_ms": 59.327
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 27.501385,
+              "duration_ms": 59.772
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 27.503377,
+              "duration_ms": 59.695
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 27.505933,
+              "duration_ms": 65.991
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 27.506505,
+              "duration_ms": 66.601
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 27.507834,
+              "duration_ms": 67.08
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 27.508117,
+              "duration_ms": 67.163
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 27.510453,
+              "duration_ms": 70.465
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 27.510948,
+              "duration_ms": 70.282
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 27.513094,
+              "duration_ms": 71.629
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 27.513123,
+              "duration_ms": 72.045
+            },
+            {
+              "event": "handoff",
+              "edge": "1->2",
+              "offset_s": 27.536304,
+              "wall_ms": 0.114
+            },
+            {
+              "event": "runner_peak",
+              "offset_s": 69.441362,
+              "reserved_GiB": 11.69,
+              "allocated_GiB": 11.26
+            }
+          ],
+          "release_workers": 16,
+          "stage_ms": {
+            "queue_wait_ms": 2.1227197721600533,
+            "preprocess_ms": 19.661339931190014,
+            "ar2diffusion_ms": 0.11420994997024536,
+            "stage_0_gen_ms": 13735.211500199512,
+            "stage_1_gen_ms": 13693.404920166358,
+            "stage_2_gen_ms": 41926.264530047774
+          },
+          "samples": "fl2va-on-warmup.csv",
+          "median_period_s": 2.6856,
+          "sampled_device_peak_MiB_8_15": {
+            "0": 14504,
+            "1": 17771,
+            "2": 19943
+          }
+        },
+        {
+          "name": "full1",
+          "request": {
+            "prompt": "A documentary shot of waves breaking against a rocky coastline at dawn, with the sound of crashing surf and distant seabirds.",
+            "aspect_ratio": "16:9",
+            "fps": 24,
+            "num_inference_steps": 50,
+            "seed": 1101,
+            "flow_shift": 12.0,
+            "audio_flow_shift": 3.0,
+            "extra_params": "{\"task\":\"fl2va\",\"duration\":5.0}",
+            "short_edge": 768
+          },
+          "steps": 50,
+          "http": 200,
+          "elapsed_s": 103.765562,
+          "media": {
+            "width": 1344,
+            "height": 768,
+            "fps": "24/1",
+            "frames": 124,
+            "audio_channels": 2,
+            "sample_rate": "32000",
+            "seconds": 5.175,
+            "video_seconds": "5.166667",
+            "audio_seconds": "5.175000",
+            "av_delta_ms": -8.33
+          },
+          "decoded_both": true,
+          "sha256": "e2969c6a8fb3833422bf4d91e99671b8b21e0baa7d3f7b5196cbfa4328769c5a",
+          "completed_steps_in_log": true,
+          "input_sha256": "f9e07379ec57c477c5ebc0c53fac7bb0ffd9d6a4fc5c622f274a041d4bf2ae2e",
+          "events": [
+            {
+              "event": "handoff",
+              "edge": "0->1",
+              "offset_s": 0.685077,
+              "wall_ms": 0.091
+            },
+            {
+              "event": "runner_peak",
+              "offset_s": 98.174298,
+              "reserved_GiB": 4.62,
+              "allocated_GiB": 4.17
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 98.230242,
+              "duration_ms": 56.786
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 98.231281,
+              "duration_ms": 57.149
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 98.231839,
+              "duration_ms": 56.917
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 98.232212,
+              "duration_ms": 57.696
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 98.232328,
+              "duration_ms": 58.561
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 98.232399,
+              "duration_ms": 57.523
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 98.234355,
+              "duration_ms": 59.698
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 98.23769,
+              "duration_ms": 61.13
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 98.243516,
+              "duration_ms": 68.964
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 98.243696,
+              "duration_ms": 69.259
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 98.244255,
+              "duration_ms": 70.151
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 98.246194,
+              "duration_ms": 70.462
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 98.246373,
+              "duration_ms": 72.099
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 98.246691,
+              "duration_ms": 71.23
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 98.247165,
+              "duration_ms": 72.797
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 98.248542,
+              "duration_ms": 70.374
+            },
+            {
+              "event": "handoff",
+              "edge": "1->2",
+              "offset_s": 98.266989,
+              "wall_ms": 0.178
+            },
+            {
+              "event": "runner_peak",
+              "offset_s": 103.729685,
+              "reserved_GiB": 11.69,
+              "allocated_GiB": 11.26
+            }
+          ],
+          "release_workers": 16,
+          "stage_ms": {
+            "queue_wait_ms": 2.356810262426734,
+            "preprocess_ms": 22.049480117857456,
+            "ar2diffusion_ms": 0.17844000831246376,
+            "stage_0_gen_ms": 373.4910299535841,
+            "stage_1_gen_ms": 97580.70364966989,
+            "stage_2_gen_ms": 5477.127449819818
+          },
+          "samples": "fl2va-on-full1.csv",
+          "median_period_s": 2.6895,
+          "sampled_device_peak_MiB_8_15": {
+            "0": null,
+            "1": 19553,
+            "2": 19288
+          },
+          "mp4": "fl2va-off.mp4",
+          "aac_track": "fl2va-off.m4a",
+          "aac_track_sha256": "7bd36aed4e77d241ee2fa86e5d988d0ad668a97f8a7e3eb042f6b3341ae90626",
+          "yuv420p_sha256": "4dff5cc29e9ae240514c8c7465e3f64f6ebdd2ab52487de295ae0e28c1c1c219",
+          "pcm_s16le_sha256": "034c32f15844417f53e21b6a0125bd93686f882d74d119eb55168dc771a7b3df"
+        }
+      ]
+    },
+    "ref2va-off": {
+      "overrides": {
+        "0": {
+          "gpu_memory_utilization": 0.375,
+          "task_type": "ref2va"
+        },
+        "1": {
+          "task_type": "ref2va"
+        },
+        "2": {
+          "task_type": "ref2va"
+        }
+      },
+      "kv_cache_gib": 1.72,
+      "requests": [
+        {
+          "name": "warmup",
+          "request": {
+            "prompt": "Use the reference clip as the visual and audio reference. Continue the scene with the same subject, camera style, and ambient sound.",
+            "aspect_ratio": "16:9",
+            "fps": 24,
+            "num_inference_steps": 2,
+            "seed": 2101,
+            "flow_shift": 12.0,
+            "audio_flow_shift": 3.0,
+            "extra_params": "{\"task\":\"ref2va\",\"duration\":5.0}",
+            "short_edge": 768
+          },
+          "steps": 2,
+          "http": 200,
+          "elapsed_s": 103.755268,
+          "media": {
+            "width": 1344,
+            "height": 768,
+            "fps": "24/1",
+            "frames": 124,
+            "audio_channels": 2,
+            "sample_rate": "32000",
+            "seconds": 5.175,
+            "video_seconds": "5.166667",
+            "audio_seconds": "5.175000",
+            "av_delta_ms": -8.33
+          },
+          "decoded_both": true,
+          "sha256": "453f5c5e01f3f3340ebb58501f1b0590c12bea58a85e189e84d884d804af4299",
+          "completed_steps_in_log": true,
+          "input_sha256": "3cbb7cfb314a8dd2c2c917b956aa44df7faa40e772c5003a7a6c633d00cf038c",
+          "events": [
+            {
+              "event": "handoff",
+              "edge": "0->1",
+              "offset_s": 41.451175,
+              "wall_ms": 0.18
+            },
+            {
+              "event": "runner_peak",
+              "offset_s": 61.176136,
+              "reserved_GiB": 7.17,
+              "allocated_GiB": 6.33
+            },
+            {
+              "event": "handoff",
+              "edge": "1->2",
+              "offset_s": 61.215303,
+              "wall_ms": 0.536
+            },
+            {
+              "event": "runner_peak",
+              "offset_s": 103.623403,
+              "reserved_GiB": 11.69,
+              "allocated_GiB": 11.26
+            }
+          ],
+          "release_workers": 0,
+          "stage_ms": {
+            "queue_wait_ms": 2.737760078161955,
+            "preprocess_ms": 124.31022012606263,
+            "ar2diffusion_ms": 0.5355500616133213,
+            "stage_0_gen_ms": 40763.87032982893,
+            "stage_1_gen_ms": 19743.284220108762,
+            "stage_2_gen_ms": 42427.87157977
+          },
+          "samples": "ref2va-off-warmup.csv",
+          "median_period_s": 2.6701,
+          "sampled_device_peak_MiB_8_15": {
+            "0": 14503,
+            "1": 21341,
+            "2": 24744
+          }
+        },
+        {
+          "name": "full1",
+          "request": {
+            "prompt": "Use the reference clip as the visual and audio reference. Continue the scene with the same subject, camera style, and ambient sound.",
+            "aspect_ratio": "16:9",
+            "fps": 24,
+            "num_inference_steps": 50,
+            "seed": 2101,
+            "flow_shift": 12.0,
+            "audio_flow_shift": 3.0,
+            "extra_params": "{\"task\":\"ref2va\",\"duration\":5.0}",
+            "short_edge": 768
+          },
+          "steps": 50,
+          "http": 200,
+          "elapsed_s": 267.565454,
+          "media": {
+            "width": 1344,
+            "height": 768,
+            "fps": "24/1",
+            "frames": 124,
+            "audio_channels": 2,
+            "sample_rate": "32000",
+            "seconds": 5.175,
+            "video_seconds": "5.166667",
+            "audio_seconds": "5.175000",
+            "av_delta_ms": -8.33
+          },
+          "decoded_both": true,
+          "sha256": "27107747ae3b1c6526cbaae283f922ad683d408beb1ae13eac73dd93e6194941",
+          "completed_steps_in_log": true,
+          "input_sha256": "3cbb7cfb314a8dd2c2c917b956aa44df7faa40e772c5003a7a6c633d00cf038c",
+          "events": [
+            {
+              "event": "handoff",
+              "edge": "0->1",
+              "offset_s": 11.885285,
+              "wall_ms": 0.076
+            },
+            {
+              "event": "runner_peak",
+              "offset_s": 261.817032,
+              "reserved_GiB": 7.35,
+              "allocated_GiB": 6.15
+            },
+            {
+              "event": "handoff",
+              "edge": "1->2",
+              "offset_s": 261.848847,
+              "wall_ms": 0.116
+            },
+            {
+              "event": "runner_peak",
+              "offset_s": 267.401113,
+              "reserved_GiB": 11.69,
+              "allocated_GiB": 11.26
+            }
+          ],
+          "release_workers": 0,
+          "stage_ms": {
+            "queue_wait_ms": 18.097789958119392,
+            "preprocess_ms": 128.72246000915766,
+            "ar2diffusion_ms": 0.11555012315511703,
+            "stage_0_gen_ms": 11012.862710049376,
+            "stage_1_gen_ms": 249956.1998799909,
+            "stage_2_gen_ms": 5605.482559883967
+          },
+          "samples": "ref2va-off-full1.csv",
+          "median_period_s": 2.6768,
+          "sampled_device_peak_MiB_8_15": {
+            "0": 22079,
+            "1": 22354,
+            "2": 25841
+          },
+          "mp4": "ref2va-off.mp4",
+          "aac_track": "ref2va-off.m4a",
+          "aac_track_sha256": "33b42b9ab5d4362c7bdb9ce825d7f3ebb2b113a6aacf80e4a2b2d67ec2f4d37b",
+          "yuv420p_sha256": "30b54e8b4c68fa0f0d4474a04781bf2361a8242b7eb176ce755b8233c1264b75",
+          "pcm_s16le_sha256": "6d13efa987a65c3ae050455da42fcf6d42e2619ff1bf07ecad7f98a9d9fc93ae"
+        }
+      ]
+    },
+    "ref2va-on": {
+      "overrides": {
+        "0": {
+          "gpu_memory_utilization": 0.375,
+          "task_type": "ref2va"
+        },
+        "1": {
+          "additional_config": {
+            "empty_cache_before_stage_end": true
+          },
+          "task_type": "ref2va"
+        },
+        "2": {
+          "task_type": "ref2va"
+        }
+      },
+      "kv_cache_gib": 1.72,
+      "requests": [
+        {
+          "name": "warmup",
+          "request": {
+            "prompt": "Use the reference clip as the visual and audio reference. Continue the scene with the same subject, camera style, and ambient sound.",
+            "aspect_ratio": "16:9",
+            "fps": 24,
+            "num_inference_steps": 2,
+            "seed": 2101,
+            "flow_shift": 12.0,
+            "audio_flow_shift": 3.0,
+            "extra_params": "{\"task\":\"ref2va\",\"duration\":5.0}",
+            "short_edge": 768
+          },
+          "steps": 2,
+          "http": 200,
+          "elapsed_s": 102.61297,
+          "media": {
+            "width": 1344,
+            "height": 768,
+            "fps": "24/1",
+            "frames": 124,
+            "audio_channels": 2,
+            "sample_rate": "32000",
+            "seconds": 5.175,
+            "video_seconds": "5.166667",
+            "audio_seconds": "5.175000",
+            "av_delta_ms": -8.33
+          },
+          "decoded_both": true,
+          "sha256": "453f5c5e01f3f3340ebb58501f1b0590c12bea58a85e189e84d884d804af4299",
+          "completed_steps_in_log": true,
+          "input_sha256": "3cbb7cfb314a8dd2c2c917b956aa44df7faa40e772c5003a7a6c633d00cf038c",
+          "events": [
+            {
+              "event": "handoff",
+              "edge": "0->1",
+              "offset_s": 41.54142,
+              "wall_ms": 0.128
+            },
+            {
+              "event": "runner_peak",
+              "offset_s": 61.285065,
+              "reserved_GiB": 7.17,
+              "allocated_GiB": 6.33
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 61.399559,
+              "duration_ms": 116.68
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 61.404234,
+              "duration_ms": 120.078
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 61.405272,
+              "duration_ms": 120.72
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 61.405419,
+              "duration_ms": 120.792
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 61.405614,
+              "duration_ms": 120.731
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 61.406425,
+              "duration_ms": 119.16
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 61.407078,
+              "duration_ms": 123.36
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 61.40902,
+              "duration_ms": 123.87
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 61.41784,
+              "duration_ms": 134.507
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 61.420766,
+              "duration_ms": 136.793
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 61.421271,
+              "duration_ms": 137.713
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 61.422447,
+              "duration_ms": 138.782
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 61.427431,
+              "duration_ms": 142.764
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 61.429726,
+              "duration_ms": 144.627
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 61.430143,
+              "duration_ms": 143.937
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 61.434264,
+              "duration_ms": 148.542
+            },
+            {
+              "event": "handoff",
+              "edge": "1->2",
+              "offset_s": 61.457088,
+              "wall_ms": 0.092
+            },
+            {
+              "event": "runner_peak",
+              "offset_s": 102.496213,
+              "reserved_GiB": 11.69,
+              "allocated_GiB": 11.26
+            }
+          ],
+          "release_workers": 16,
+          "stage_ms": {
+            "queue_wait_ms": 3.0696499161422253,
+            "preprocess_ms": 127.5727900210768,
+            "ar2diffusion_ms": 0.09240000508725643,
+            "stage_0_gen_ms": 40778.69946998544,
+            "stage_1_gen_ms": 19913.33226999268,
+            "stage_2_gen_ms": 41052.20962013118
+          },
+          "samples": "ref2va-on-warmup.csv",
+          "median_period_s": 2.6748,
+          "sampled_device_peak_MiB_8_15": {
+            "0": 14504,
+            "1": 21343,
+            "2": 19441
+          }
+        },
+        {
+          "name": "full1",
+          "request": {
+            "prompt": "Use the reference clip as the visual and audio reference. Continue the scene with the same subject, camera style, and ambient sound.",
+            "aspect_ratio": "16:9",
+            "fps": 24,
+            "num_inference_steps": 50,
+            "seed": 2101,
+            "flow_shift": 12.0,
+            "audio_flow_shift": 3.0,
+            "extra_params": "{\"task\":\"ref2va\",\"duration\":5.0}",
+            "short_edge": 768
+          },
+          "steps": 50,
+          "http": 200,
+          "elapsed_s": 268.150502,
+          "media": {
+            "width": 1344,
+            "height": 768,
+            "fps": "24/1",
+            "frames": 124,
+            "audio_channels": 2,
+            "sample_rate": "32000",
+            "seconds": 5.175,
+            "video_seconds": "5.166667",
+            "audio_seconds": "5.175000",
+            "av_delta_ms": -8.33
+          },
+          "decoded_both": true,
+          "sha256": "27107747ae3b1c6526cbaae283f922ad683d408beb1ae13eac73dd93e6194941",
+          "completed_steps_in_log": true,
+          "input_sha256": "3cbb7cfb314a8dd2c2c917b956aa44df7faa40e772c5003a7a6c633d00cf038c",
+          "events": [
+            {
+              "event": "handoff",
+              "edge": "0->1",
+              "offset_s": 11.148254,
+              "wall_ms": 0.075
+            },
+            {
+              "event": "runner_peak",
+              "offset_s": 262.393302,
+              "reserved_GiB": 6.94,
+              "allocated_GiB": 6.15
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 262.501473,
+              "duration_ms": 108.998
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 262.503458,
+              "duration_ms": 111.188
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 262.504674,
+              "duration_ms": 112.3
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 262.50669,
+              "duration_ms": 114.172
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 262.506932,
+              "duration_ms": 114.081
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 262.507618,
+              "duration_ms": 114.491
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 262.508202,
+              "duration_ms": 114.549
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 262.508416,
+              "duration_ms": 114.209
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 262.521799,
+              "duration_ms": 129.974
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 262.522214,
+              "duration_ms": 129.852
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 262.522217,
+              "duration_ms": 131.666
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 262.522619,
+              "duration_ms": 130.838
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 262.523295,
+              "duration_ms": 132.823
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 262.523582,
+              "duration_ms": 131.154
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 262.525371,
+              "duration_ms": 131.553
+            },
+            {
+              "event": "release",
+              "stage": 1,
+              "offset_s": 262.526423,
+              "duration_ms": 131.735
+            },
+            {
+              "event": "handoff",
+              "edge": "1->2",
+              "offset_s": 262.552601,
+              "wall_ms": 0.07
+            },
+            {
+              "event": "runner_peak",
+              "offset_s": 268.035205,
+              "reserved_GiB": 11.69,
+              "allocated_GiB": 11.26
+            }
+          ],
+          "release_workers": 16,
+          "stage_ms": {
+            "queue_wait_ms": 5.42610976845026,
+            "preprocess_ms": 122.07701010629535,
+            "ar2diffusion_ms": 0.07029995322227478,
+            "stage_0_gen_ms": 10470.912809949368,
+            "stage_1_gen_ms": 251402.77829021215,
+            "stage_2_gen_ms": 5494.047530228272
+          },
+          "samples": "ref2va-on-full1.csv",
+          "median_period_s": 2.6764,
+          "sampled_device_peak_MiB_8_15": {
+            "0": 16776,
+            "1": 21935,
+            "2": 19410
+          },
+          "mp4": "ref2va-off.mp4",
+          "aac_track": "ref2va-off.m4a",
+          "aac_track_sha256": "33b42b9ab5d4362c7bdb9ce825d7f3ebb2b113a6aacf80e4a2b2d67ec2f4d37b",
+          "yuv420p_sha256": "30b54e8b4c68fa0f0d4474a04781bf2361a8242b7eb176ce755b8233c1264b75",
+          "pcm_s16le_sha256": "6d13efa987a65c3ae050455da42fcf6d42e2619ff1bf07ecad7f98a9d9fc93ae"
+        }
+      ]
+    }
+  }
+}
