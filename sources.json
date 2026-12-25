@@ -1,0 +1,89 @@
+{
+  "base": "a25233251b48ae41a9f417cfe911042d63460711",
+  "head": "e5b27e1b6ba907bb4aa49b63428b1b88a5fafb2b",
+  "production": "e7ede09f2f05ca2da51081730823036ec7a5b403",
+  "patches": {
+    "shm": {
+      "commit": "ea61b6fd4db741151d0d43b7e531bc8bff33f8e4",
+      "merge_base": "a25233251b48ae41a9f417cfe911042d63460711",
+      "sha256": "3d6462c4bc6ffe9ca68cdc41aeb05add85bbc88af2a6a5ed7d11fe144db1d13b"
+    },
+    "residency": {
+      "commit": "41050b12c76ee930a05c33681e621000534b1747",
+      "merge_base": "a25233251b48ae41a9f417cfe911042d63460711",
+      "sha256": "dcfd46cdee86a3aa2425b95fe511da92ceba6432ad8a6830ebfcd37607994068"
+    },
+    "cache": {
+      "commit": "ff6fd00a37a8f5ac2750a489c06f06c0d711a5aa",
+      "merge_base": "5e59ee8df3a3f13289a79ac65bf22a0bdf5c3055",
+      "sha256": "7d5c8d97d5aff36ff9b6eaafd291cdd3f65f9b3263035b6e2e17bd2558f637cb"
+    }
+  },
+  "pristine": {
+    "P": {
+      "vllm_omni/deploy/minimax_h3_disaggregated_16card_agkv2.yaml": "16f7de429333c0108b12c28929a2dbdaf02a292b01278cb03706cbb8a9c0ee21",
+      "vllm_omni/model_executor/models/minimax_h3/pipeline.py": "d203fc7beaac3423e199b4cf33154813dd2e8197592e087b3ac36d1a459655a4",
+      "vllm_omni/model_executor/models/minimax_h3/encoder.py": "8204d03c6948259c1a6987f5dc733ab74c67d7c99e3e9f48045e8dcee27569a8",
+      "vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3_decoder.py": "bc4636c8b515c7e7a32e4e5deeaa6394644965908eb0123d99febbf330313f0d",
+      "vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3.py": "794ae8f7c1777b36f1fca3bf90f3c622e000cf90a955f856c78d1538ac783c55",
+      "vllm_omni/diffusion/models/minimax_h3/vae.py": "e906a8fc3d16fa4f0de07b50b6625ed02c8ed6f89eadfff652b0649514f390bc",
+      "vllm_omni/worker/mixins.py": "26c56df1a292766d2fe173645adbf37f2468d5834698d34f29d025560c2ffc52",
+      "vllm_omni/config/omni_config.py": "52979a8fc73c7f5ed161ec4bdf1cf27d7c53263ba947f16fcc2efb7e6489517c",
+      "vllm_omni/diffusion/worker/diffusion_model_runner.py": "9f0c562951543dd76fa0948ae47c2db7f504b8a0c6538b79d76182c8119bb59f",
+      "vllm_omni/distributed/omni_connectors/connectors/shm_connector.py": "c09f58a169f4aae4def0a7962767332439a11a646927c84ccadcaf4dec87e860",
+      "vllm_omni/distributed/omni_connectors/kv_transfer_manager.py": "585355ce752ceb68ac99fb38e1741ee6b9ed198a1142efe865b66ba8f3ed2d6b"
+    },
+    "A": {
+      "vllm_omni/deploy/minimax_h3_disaggregated_16card_agkv2.yaml": "cc07d5cfe4ef8c67b8c8cec76887bbd16f2766ee0828568c649c0797fad15503",
+      "vllm_omni/model_executor/models/minimax_h3/pipeline.py": "d203fc7beaac3423e199b4cf33154813dd2e8197592e087b3ac36d1a459655a4",
+      "vllm_omni/model_executor/models/minimax_h3/encoder.py": "8204d03c6948259c1a6987f5dc733ab74c67d7c99e3e9f48045e8dcee27569a8",
+      "vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3_decoder.py": "bc4636c8b515c7e7a32e4e5deeaa6394644965908eb0123d99febbf330313f0d",
+      "vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3.py": "794ae8f7c1777b36f1fca3bf90f3c622e000cf90a955f856c78d1538ac783c55",
+      "vllm_omni/diffusion/models/minimax_h3/vae.py": "e906a8fc3d16fa4f0de07b50b6625ed02c8ed6f89eadfff652b0649514f390bc",
+      "vllm_omni/worker/mixins.py": "26c56df1a292766d2fe173645adbf37f2468d5834698d34f29d025560c2ffc52",
+      "vllm_omni/config/omni_config.py": "52979a8fc73c7f5ed161ec4bdf1cf27d7c53263ba947f16fcc2efb7e6489517c",
+      "vllm_omni/diffusion/worker/diffusion_model_runner.py": "a77ca7e7e249e920934cead344f1502c71b9ade4117c8d24c3b54efb477db792",
+      "vllm_omni/distributed/omni_connectors/connectors/shm_connector.py": "065706008fc47c302648353e12605bf7990335e421d1a7579e217803953ac0e0",
+      "vllm_omni/distributed/omni_connectors/kv_transfer_manager.py": "2fafefe288b2009abf4d24b8894a8c4f8454fc3fc132741e3fac2ac9261d07e0"
+    },
+    "B": {
+      "vllm_omni/deploy/minimax_h3_disaggregated_16card_agkv2.yaml": "cc07d5cfe4ef8c67b8c8cec76887bbd16f2766ee0828568c649c0797fad15503",
+      "vllm_omni/model_executor/models/minimax_h3/pipeline.py": "fd2abc0d7c96a91f90355ac875df1c5a87c88b67491fe35ecba0df03ef40225c",
+      "vllm_omni/model_executor/models/minimax_h3/encoder.py": "80883772db91ac67c0d17ec0ea77db12e1766cd797abb383921921b8a2293a6a",
+      "vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3_decoder.py": "d3781f5dd7a2c6d21351c61a552650c0f4c38dc4e15b53e65a2723f088ad7021",
+      "vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3.py": "794ae8f7c1777b36f1fca3bf90f3c622e000cf90a955f856c78d1538ac783c55",
+      "vllm_omni/diffusion/models/minimax_h3/vae.py": "e906a8fc3d16fa4f0de07b50b6625ed02c8ed6f89eadfff652b0649514f390bc",
+      "vllm_omni/worker/mixins.py": "9ed4ac0e8d8cf10742a4b8242f18ec2432321baeebc7977fd8277014ff96629e",
+      "vllm_omni/config/omni_config.py": "d2dcf05318acbdf9d0bc92217b6289385afef7dd8faa67ab0cc58fecde1d3929",
+      "vllm_omni/diffusion/worker/diffusion_model_runner.py": "a77ca7e7e249e920934cead344f1502c71b9ade4117c8d24c3b54efb477db792",
+      "vllm_omni/distributed/omni_connectors/connectors/shm_connector.py": "065706008fc47c302648353e12605bf7990335e421d1a7579e217803953ac0e0",
+      "vllm_omni/distributed/omni_connectors/kv_transfer_manager.py": "2fafefe288b2009abf4d24b8894a8c4f8454fc3fc132741e3fac2ac9261d07e0"
+    },
+    "C": {
+      "vllm_omni/deploy/minimax_h3_disaggregated_16card_agkv2.yaml": "cc07d5cfe4ef8c67b8c8cec76887bbd16f2766ee0828568c649c0797fad15503",
+      "vllm_omni/model_executor/models/minimax_h3/pipeline.py": "d203fc7beaac3423e199b4cf33154813dd2e8197592e087b3ac36d1a459655a4",
+      "vllm_omni/model_executor/models/minimax_h3/encoder.py": "8204d03c6948259c1a6987f5dc733ab74c67d7c99e3e9f48045e8dcee27569a8",
+      "vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3_decoder.py": "bc4636c8b515c7e7a32e4e5deeaa6394644965908eb0123d99febbf330313f0d",
+      "vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3.py": "794ae8f7c1777b36f1fca3bf90f3c622e000cf90a955f856c78d1538ac783c55",
+      "vllm_omni/diffusion/models/minimax_h3/vae.py": "e906a8fc3d16fa4f0de07b50b6625ed02c8ed6f89eadfff652b0649514f390bc",
+      "vllm_omni/worker/mixins.py": "26c56df1a292766d2fe173645adbf37f2468d5834698d34f29d025560c2ffc52",
+      "vllm_omni/config/omni_config.py": "52979a8fc73c7f5ed161ec4bdf1cf27d7c53263ba947f16fcc2efb7e6489517c",
+      "vllm_omni/diffusion/worker/diffusion_model_runner.py": "25383b57ed6d0bf5f5a2a68834833aae19d8ff9f963838b97dba102ce40d1e2e",
+      "vllm_omni/distributed/omni_connectors/connectors/shm_connector.py": "065706008fc47c302648353e12605bf7990335e421d1a7579e217803953ac0e0",
+      "vllm_omni/distributed/omni_connectors/kv_transfer_manager.py": "2fafefe288b2009abf4d24b8894a8c4f8454fc3fc132741e3fac2ac9261d07e0"
+    },
+    "D": {
+      "vllm_omni/deploy/minimax_h3_disaggregated_16card_agkv2.yaml": "cc07d5cfe4ef8c67b8c8cec76887bbd16f2766ee0828568c649c0797fad15503",
+      "vllm_omni/model_executor/models/minimax_h3/pipeline.py": "fd2abc0d7c96a91f90355ac875df1c5a87c88b67491fe35ecba0df03ef40225c",
+      "vllm_omni/model_executor/models/minimax_h3/encoder.py": "80883772db91ac67c0d17ec0ea77db12e1766cd797abb383921921b8a2293a6a",
+      "vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3_decoder.py": "d3781f5dd7a2c6d21351c61a552650c0f4c38dc4e15b53e65a2723f088ad7021",
+      "vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3.py": "794ae8f7c1777b36f1fca3bf90f3c622e000cf90a955f856c78d1538ac783c55",
+      "vllm_omni/diffusion/models/minimax_h3/vae.py": "e906a8fc3d16fa4f0de07b50b6625ed02c8ed6f89eadfff652b0649514f390bc",
+      "vllm_omni/worker/mixins.py": "9ed4ac0e8d8cf10742a4b8242f18ec2432321baeebc7977fd8277014ff96629e",
+      "vllm_omni/config/omni_config.py": "d2dcf05318acbdf9d0bc92217b6289385afef7dd8faa67ab0cc58fecde1d3929",
+      "vllm_omni/diffusion/worker/diffusion_model_runner.py": "25383b57ed6d0bf5f5a2a68834833aae19d8ff9f963838b97dba102ce40d1e2e",
+      "vllm_omni/distributed/omni_connectors/connectors/shm_connector.py": "065706008fc47c302648353e12605bf7990335e421d1a7579e217803953ac0e0",
+      "vllm_omni/distributed/omni_connectors/kv_transfer_manager.py": "2fafefe288b2009abf4d24b8894a8c4f8454fc3fc132741e3fac2ac9261d07e0"
+    }
+  }
+}
