@@ -1,0 +1,20 @@
+#11618  |  CPU regression  |  Selected command and pytest output
+Linux aarch64, vLLM 0.35.0, no accelerator exposed
+
+commit 82841f5d5cfed7954ba5154f50f211b8fe068253
+python -m pytest -vv -ra -p no:cacheprovider -o addopts= tests/diffusion/weight_management/test_static_dependencies.py::test_t6_t7_registered_selectors_and_legacy_queries tests/engine/test_stage_engine_args.py::test_typed_engine_args_match_current_registry_backend_semantics[minimax_h3_disaggregated_decode]
+platform linux -- Python 3.12.13, pytest-8.4.2, pluggy-1.7.0 -- /usr/local/python3.12.13/bin/python
+tests/diffusion/weight_management/test_static_dependencies.py::test_t6_t7_registered_selectors_and_legacy_queries FAILED [ 50%]
+tests/engine/test_stage_engine_args.py::test_typed_engine_args_match_current_registry_backend_semantics[minimax_h3_disaggregated_decode] FAILED [100%]
+E       AssertionError: unregistered legacy queries: Counter({'vllm_omni/model_executor/models/minimax_h3/pipeline.py::distribute_component_offload': 1})
+E           AssertionError: minimax_h3_disaggregated_decode stage 0 changed effective backend arguments
+======================== 2 failed, 4 warnings in 8.98s =========================
+exit 1
+
+commit 214d22774cbc4bd0098651728e3e4b0948e8828c
+python -m pytest -vv -ra -p no:cacheprovider -o addopts= tests/diffusion/weight_management/test_static_dependencies.py::test_t6_t7_registered_selectors_and_legacy_queries tests/engine/test_stage_engine_args.py::test_typed_engine_args_match_current_registry_backend_semantics[minimax_h3_disaggregated_decode]
+platform linux -- Python 3.12.13, pytest-8.4.2, pluggy-1.7.0 -- /usr/local/python3.12.13/bin/python
+tests/diffusion/weight_management/test_static_dependencies.py::test_t6_t7_registered_selectors_and_legacy_queries PASSED [ 50%]
+tests/engine/test_stage_engine_args.py::test_typed_engine_args_match_current_registry_backend_semantics[minimax_h3_disaggregated_decode] PASSED [100%]
+======================== 2 passed, 4 warnings in 8.67s =========================
+exit 0
